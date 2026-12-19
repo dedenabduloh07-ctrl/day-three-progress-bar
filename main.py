@@ -6,12 +6,13 @@ Standard library only. Writes the judged text to /output/entry.txt
 import os
 
 TEXT = 'Day three of my five-minute task: even my progress bar has requested weekends off and a transfer.'
+ENTRY_FILENAME = "entry.txt"
 
 
-def main():
+def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
+    path = os.path.join(out_dir, ENTRY_FILENAME)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(TEXT + "\n")
 
